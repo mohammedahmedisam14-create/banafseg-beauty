@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-banafseg: #8A2BE2;
+  --color-banafseg-dark: #4B0082;
+  --color-banafseg-light: #9370DB;
+  --color-matte-green: #1B3022;
+  --color-matte-beige: #F5F5DC;
+  --color-matte-beige-dark: #E5D3B3;
+  
+  --font-arabic: 'Cairo', sans-serif;
+}
+
+:root {
+  font-family: var(--font-arabic);
+}
+
+body {
+  background-color: var(--color-matte-beige);
+  color: var(--color-matte-green);
+  direction: rtl;
+}
+
+.btn-primary {
+  @apply bg-banafseg text-white px-6 py-2 rounded-lg hover:bg-banafseg-dark transition-colors duration-300;
+}
+
+.btn-secondary {
+  @apply bg-matte-green text-matte-beige px-6 py-2 rounded-lg hover:opacity-90 transition-opacity duration-300;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes bounce-in {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.05); opacity: 1; }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+@keyframes slide-in-right {
+  0% { transform: translateX(100%); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.4s ease-out;
+}
+
+.animate-spin-slow {
+  animation: spin 8s linear infinite;
+}
